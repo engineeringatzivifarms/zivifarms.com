@@ -5,6 +5,7 @@ import GlowLayer from './components/GlowLayer';
 import Home from './pages/Home';
 import Legal from './pages/Legal';
 import Careers from './components/careers';
+import Press from './pages/Press';
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/"      element={<Home />} />
         <Route path="/legal" element={<Legal />} />
         <Route path="/careers" element={<Careers />} />
+        <Route path="/press" element={<Press />} />
       </Routes>
       <Footer />
     </BrowserRouter>

@@ -13,6 +13,7 @@ import UseCases from '../components/UseCases';
 import Contact from '../components/Contact';
 import MushVisionApp from '../components/MushVisionApp';
 import HardwareDevice from '../components/HardwareDevice';
+import PressStrip from '../components/PressStrip';
 
 export default function Home() {
   useReveal();
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <PressStrip />
       <Challenges />
       <WhatWeDo />
       <HardwareDevice />

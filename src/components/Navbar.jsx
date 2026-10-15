@@ -107,6 +107,11 @@ export default function Navbar() {
             </a>
           </li> */}
           <li>
+            <Link to="/press" onClick={() => setMenuOpen(false)}>
+              Press
+            </Link>
+          </li>
+          <li>
             <Link to="/careers" onClick={() => setMenuOpen(false)}>
               Careers
             </Link>

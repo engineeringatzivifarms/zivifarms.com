@@ -3432,3 +3432,347 @@ footer {
   .contact-info h3 { font-size: 1.6rem; }
   .footer-logo { font-size: 1.25rem; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   PRESS — homepage carousel + /press newsroom
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Homepage strip ────────────────────────────────────────── */
+.press-strip {
+  padding: 4rem 0 3.25rem;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  z-index: 1;
+}
+
+.press-strip__title {
+  text-align: center;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-text);
+  margin: 0 0 1.75rem;
+}
+
+/* ── Navigation ────────────────────────────────────────────── */
+.press-nav {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.press-nav__btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: 1.5px solid hsla(110, 46%, 19%, 0.25);
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.press-nav__btn:hover:not(:disabled) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.press-nav__btn:disabled { opacity: 0.3; cursor: default; }
+
+/* ── Rail ──────────────────────────────────────────────────── */
+/* The sage band lives on the wrapper so it spans the full width while the
+   cards stay aligned to the page container. */
+.press-rail-wrap {
+  position: relative;
+  padding: 14px 0;
+}
+.press-rail-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #DCEFE1;
+}
+
+.press-rail {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  /* Gutters match .container so the first card lines up with the heading,
+     and the last one can scroll clear of the right edge. */
+  padding: 0 var(--space-md);
+  max-width: 1200px;
+  margin-inline: auto;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--space-md);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.press-rail::-webkit-scrollbar { display: none; }
+
+/* ── Card ──────────────────────────────────────────────────── */
+.press-card {
+  flex: 0 0 auto;
+  width: 300px;
+  display: flex;
+  scroll-snap-align: start;
+}
+.press-card > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  /* Fixed, not min-height: every card is identical, so the logo row and the
+     footer line up across the whole rail instead of drifting. */
+  height: 212px;
+  padding: 1.35rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+.press-card > a:hover {
+  border-color: hsla(88, 40%, 38%, 0.45);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Shared height, never a width cap: capping width squashed the one very wide
+   wordmark shorter than the rest. logoScale trims the remaining imbalance. */
+.press-card__logo {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  flex: 0 0 26px;
+  overflow: visible;
+}
+.press-card__logo img {
+  height: 26px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transform: scale(var(--logo-scale, 1));
+  transform-origin: left center;
+}
+
+.press-card__headline {
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+
+.press-card__foot {
+  margin-top: auto;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+.press-card__date {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+.press-card__cue {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: var(--transition-fast);
+}
+.press-card > a:hover .press-card__cue { gap: 0.55rem; }
+.press-card__cue i { font-size: 0.65rem; }
+
+/* ── CTA ───────────────────────────────────────────────────── */
+.press-strip__cta { text-align: center; margin: 2rem 0 0; }
+.press-strip__cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.7rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  border: 1.5px solid hsla(110, 46%, 19%, 0.3);
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+}
+.press-strip__cta a:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+  gap: 0.7rem;
+}
+.press-strip__cta i { font-size: 0.72rem; }
+
+
+
+/* ── /press newsroom page ──────────────────────────────────── */
+.press-page { padding: 7rem 0 5rem; }
+
+.press-page__header {
+  max-width: 46rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.press-page__header h1 {
+  font-size: clamp(2rem, 4.4vw, 2.9rem);
+  line-height: 1.12;
+  margin: 0 0 1rem;
+}
+.press-page__intro {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--color-text-dim);
+  margin: 0;
+}
+
+.press-items { list-style: none; margin: 0; padding: 0; }
+
+.press-item {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 2.5rem;
+  padding: 2.25rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.press-item__brand { display: flex; align-items: flex-start; padding-top: 0.3rem; }
+.press-item__brand img {
+  height: 30px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left top;
+  mix-blend-mode: multiply;
+}
+
+.press-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-dim);
+  margin: 0 0 0.7rem;
+}
+.press-item__type {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.press-item__title {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+.press-item__title a {
+  color: var(--color-text);
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-secondary), var(--color-secondary));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.23, 1, 0.32, 1), color 0.25s;
+}
+.press-item__title a:hover { color: var(--color-primary); background-size: 100% 2px; }
+.press-item__kicker { color: var(--color-text-dim); font-weight: 600; }
+
+.press-item__excerpt {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-dim);
+  margin: 0 0 0.95rem;
+  max-width: 46rem;
+  border-left: 2px solid var(--color-border);
+  padding-left: 1rem;
+}
+
+.press-item__links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; }
+.press-item__links a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: var(--transition-fast);
+}
+.press-item__links a:hover { border-bottom-color: var(--color-primary); }
+
+.press-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  padding: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.press-contact h2 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+.press-contact p {
+  margin: 0;
+  color: var(--color-text-dim);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+.press-page__back { margin: 2.5rem 0 0; }
+.press-page__back a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-dim);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+.press-page__back a:hover { color: var(--color-primary); }
+.press-page__back i { margin-right: 0.4rem; font-size: 0.72rem; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .press-strip { padding: 2.75rem 0 2.25rem; }
+  .press-strip__head { margin-bottom: 1.25rem; }
+  .press-rail-wrap { padding: 10px 0; }
+
+  .press-card { width: 252px; }
+  .press-card > a { height: 196px; padding: 1.15rem; }
+  .press-card__headline { font-size: 0.92rem; }
+
+  .press-page { padding: 5.5rem 0 4rem; }
+  .press-item { grid-template-columns: 1fr; gap: 1rem; padding: 1.85rem 0; }
+  .press-item__brand img { height: 26px; }
+  .press-contact { padding: 1.35rem; }
+}
